@@ -1,0 +1,1097 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Алгебра и геометрия — 1 семестр (ПМ-2603)</title>
+
+  <!-- MathJax 3 для формул -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']]
+      },
+      svg: { fontCache: 'global' }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+
+  <style>
+    :root {
+      --bg: #f6f8fb;
+      --surface: #ffffff;
+      --surface-alt: #f0f4fa;
+      --text: #1e2430;
+      --muted: #5c667a;
+      --accent: #3b6ef6;
+      --accent-soft: #e8effe;
+      --border: #dfe5f0;
+      --yt: #e62117;
+      --yt-bg: #fff1f0;
+      --proof-bg: #f8fafc;
+      --ok: #16a34a;
+      --shadow: 0 4px 18px rgba(16, 24, 40, 0.06);
+    }
+
+    body.dark {
+      --bg: #0f131a;
+      --surface: #171d27;
+      --surface-alt: #1f2735;
+      --text: #e7ecf5;
+      --muted: #98a4b8;
+      --accent: #6b96ff;
+      --accent-soft: #1d2b49;
+      --border: #2a3446;
+      --yt: #ff6b6b;
+      --yt-bg: #2e1b1e;
+      --proof-bg: #131822;
+      --ok: #4ade80;
+      --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.62;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+    .brand span {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    input[type="search"] {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      min-width: 230px;
+      font-size: 0.9rem;
+    }
+
+    button {
+      padding: 8px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+      transition: 0.15s;
+    }
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .layout {
+      max-width: 1240px;
+      margin: 24px auto;
+      padding: 0 20px 60px;
+      display: grid;
+      grid-template-columns: 270px 1fr;
+      gap: 24px;
+    }
+
+    aside {
+      position: sticky;
+      top: 84px;
+      align-self: start;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: var(--shadow);
+    }
+
+    aside h2 {
+      margin: 0 0 10px;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .nav-list {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 16px;
+    }
+    .nav-list li { margin-bottom: 6px; }
+    .nav-list a {
+      display: block;
+      padding: 8px 10px;
+      border-radius: 8px;
+      text-decoration: none;
+      color: var(--text);
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+    .nav-list a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .progress-box {
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .progress-bar {
+      height: 8px;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--ok);
+      transition: width 0.25s ease;
+    }
+
+    main { min-width: 0; }
+
+    .chapter {
+      margin-bottom: 36px;
+    }
+
+    .chapter-header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 5px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 14px;
+      box-shadow: var(--shadow);
+    }
+    .chapter-header h2 {
+      margin: 0 0 8px;
+      font-size: 1.25rem;
+    }
+
+    .yt-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .yt-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      background: var(--yt-bg);
+      color: var(--yt);
+      text-decoration: none;
+      font-size: 0.82rem;
+      font-weight: 600;
+      border: 1px solid rgba(230, 33, 23, 0.2);
+    }
+    .yt-badge:hover { opacity: 0.85; }
+
+    details.card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      margin-bottom: 10px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+    }
+
+    details.card summary {
+      list-style: none;
+      padding: 14px 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 600;
+      font-size: 0.98rem;
+    }
+    details.card summary::-webkit-details-marker { display: none; }
+
+    .q-title {
+      display: flex;
+      align-items: baseline;
+      gap: 10px;
+    }
+    .q-num {
+      color: var(--accent);
+      font-weight: 700;
+      min-width: 28px;
+    }
+
+    .q-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .q-check {
+      width: 17px;
+      height: 17px;
+      accent-color: var(--ok);
+      cursor: pointer;
+    }
+
+    .card-body {
+      padding: 4px 20px 18px;
+      border-top: 1px solid var(--border);
+      font-size: 0.95rem;
+    }
+
+    .def, .thm, .idea, .note {
+      padding: 10px 14px;
+      border-radius: 8px;
+      margin: 10px 0;
+    }
+    .def { background: var(--accent-soft); border-left: 3px solid var(--accent); }
+    .thm { background: var(--surface-alt); border-left: 3px solid #8b5cf6; }
+    .idea { background: var(--proof-bg); border: 1px dashed var(--border); }
+    .note { background: rgba(245, 158, 11, 0.1); border-left: 3px solid #f59e0b; font-size: 0.88rem; }
+
+    .formula-scroll {
+      overflow-x: auto;
+      padding: 4px 0;
+    }
+
+    @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
+      aside { position: static; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <h1>Алгебра и геометрия · 1 семестр (ПМ-2603)</h1>
+    <span>Конспект к экзамену по материалам лекций + видеоразборы</span>
+  </div>
+  <div class="controls">
+    <input type="search" id="searchInput" placeholder="Поиск по билетам и формулам..." />
+    <button id="toggleAllBtn">Развернуть все</button>
+    <button id="themeBtn">Тема</button>
+  </div>
+</header>
+
+<div class="layout">
+  <aside>
+    <h2>Разделы программы</h2>
+    <ul class="nav-list">
+      <li><a href="#ch1">Глава 1. Целые числа (1–13)</a></li>
+      <li><a href="#ch2">Глава 2. Комплексные числа (1–11)</a></li>
+      <li><a href="#ch3">Глава 3. Многочлены и дроби (1–14)</a></li>
+      <li><a href="#ch4">Глава 4. Векторы, прямая, плоскость (1–23)</a></li>
+    </ul>
+    <div class="progress-box">
+      <div>Выучено: <strong id="progressText">0 / 61</strong></div>
+      <div class="progress-bar"><div class="progress-fill" id="progressFill"></div></div>
+    </div>
+  </aside>
+
+  <main id="content">
+
+    <!-- ==================== ГЛАВА 1 ==================== -->
+    <section class="chapter" id="ch1">
+      <div class="chapter-header">
+        <h2>Глава 1. Целые числа</h2>
+        <div class="yt-links">
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=N4ZotUPn8Hs" target="_blank" rel="noopener">▶ YouTube: Алгоритм Евклида, малая теорема Ферма и функция Эйлера</a>
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=bkKFXHIQ3qM" target="_blank" rel="noopener">▶ YouTube: Доказательство теоремы Ферма–Эйлера</a>
+        </div>
+      </div>
+
+      <details class="card" open>
+        <summary><span class="q-title"><span class="q-num">1.1</span>Делимость целых чисел: определение деления нацело и его свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-1" title="Выучено"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Целое число $a$ делится нацело на $b$ ($a \vdots b$), если существует такое целое число $c \in \mathbb{Z}$, что $a = b \cdot c$. Числа $\pm 1, \pm a$ называются <em>несобственными делителями</em>.</div>
+          <ul>
+            <li>Если $a_1 \vdots b$ и $a_2 \vdots b$, то $(a_1 \pm a_2) \vdots b$. <em>Доказательство:</em> $a_1 = \alpha_1 b, \; a_2 = \alpha_2 b \Rightarrow a_1 \pm a_2 = (\alpha_1 \pm \alpha_2)b$.</li>
+            <li>Транзитивность: если $a \vdots b$ и $b \vdots c$, то $a \vdots c$ ($a = \alpha b = \alpha \beta c$).</li>
+            <li>Если $a \vdots b_1$, $a \vdots b_2$ и $\text{НОД}(b_1, b_2) = 1$, то $a \vdots (b_1 b_2)$.</li>
+            <li>Если $(a_1 a_2) \vdots b$ и $a_1 \perp b$, то $a_2 \vdots b$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.2</span>Теорема о делении с остатком</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-2"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Теорема:</strong> Для любых $a, b \in \mathbb{Z}$ ($b \neq 0$) существует единственная пара целых чисел $q$ (неполное частное) и $r$ (остаток), такая что:
+          $$a = bq + r, \quad 0 \le r < |b|.$$</div>
+          <div class="idea"><strong>Идея доказательства (по конспекту):</strong><br>
+          1. <em>Существование:</em> на числовой прямой берём ближайшее снизу кратное $|b|$ к числу $a$, разность даёт $0 \le r < |b|$.<br>
+          2. <em>Единственность:</em> пусть $a = bq_1 + r_1 = bq_2 + r_2$. Тогда $|b| \cdot |q_1 - q_2| = |r_2 - r_1| < |b|$. Так как $|q_1 - q_2|$ — целое, единственно возможный случай $|q_1 - q_2| = 0 \Rightarrow q_1 = q_2, \; r_1 = r_2$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.3</span>Наибольший общий делитель, теорема о его линейном представлении</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-3"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> $d = \text{НОД}(a, b)$ — наибольший из общих делителей целых чисел $a$ и $b$ (не равных нулю одновременно).</div>
+          <div class="thm"><strong>Теорема (соотношение Безу):</strong> Пусть $d = \text{НОД}(a, b)$. Тогда:<br>
+          1) Существуют $\alpha, \beta \in \mathbb{Z}$ такие, что $d = \alpha a + \beta b$.<br>
+          2) Любой общий делитель $c$ чисел $a$ и $b$ делит $d$ ($d \vdots c$).</div>
+          <div class="idea"><strong>Идея доказательства:</strong> Рассмотрим множество всех натуральных чисел вида $\alpha a + \beta b > 0$ и выберем в нём наименьшее $d_0 = \alpha_0 a + \beta_0 b$. Разделим $a$ на $d_0$ с остатком: $a = d_0 q + r$, откуда $r = (1 - \alpha_0 q)a + (-\beta_0 q)b$. В силу минимальности $d_0$ остаток $r = 0$, значит $a \vdots d_0$ (аналогично $b \vdots d_0$). И любой общий делитель $c$ делит $\alpha_0 a + \beta_0 b = d_0$, поэтому $d_0 = \text{НОД}(a, b)$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.4</span>Алгоритм Евклида для целых чисел</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-4"></span></summary>
+        <div class="card-body">
+          <p>Последовательное деление с остатком:
+          $$a = b q_1 + r_1 \quad (0 < r_1 < |b|)$$
+          $$b = r_1 q_2 + r_2 \quad (0 < r_2 < r_1)$$
+          $$\dots$$
+          $$r_{k-2} = r_{k-1} q_k + r_k, \qquad r_{k-1} = r_k q_{k+1} + 0.$$
+          Последний ненулевой остаток $r_k = \text{НОД}(a, b)$.</p>
+          <p><strong>Обратный ход</strong> позволяет найти коэффициенты $\alpha, \beta$ в представлении $d = \alpha a + \beta b$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.5</span>Метод математической индукции</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-5"></span></summary>
+        <div class="card-body">
+          <p>Утверждение $P(n)$ истинно для всех натуральных $n \ge n_0$, если выполнены два условия:</p>
+          <ol>
+            <li><strong>База индукции:</strong> проверена истинность $P(n_0)$.</li>
+            <li><strong>Индукционный шаг:</strong> из предположения истинности $P(k)$ (для произвольного $k \ge n_0$) выведена истинность $P(k+1)$.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.6</span>Взаимно простые числа: определение и свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-6"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Целые числа $a$ и $b$ называются <em>взаимно простыми</em> ($a \perp b$), если $\text{НОД}(a, b) = 1$.</div>
+          <ul>
+            <li><strong>Критерий:</strong> $\text{НОД}(a, b) = 1 \iff \exists \alpha, \beta \in \mathbb{Z}: \alpha a + \beta b = 1$.</li>
+            <li>Если $a_1 \perp b$ и $a_2 \perp b$, то $(a_1 a_2) \perp b$. По индукции: $\prod_{i=1}^n a_i \perp b$ и $a^n \perp b^n$.</li>
+            <li>Если $(a_1 a_2) \vdots b$ и $a_1 \perp b$, то $a_2 \vdots b$.</li>
+            <li>Если $a \vdots b_1$, $a \vdots b_2$ и $b_1 \perp b_2$, то $a \vdots (b_1 b_2)$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.7</span>Простые числа и их свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-7"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Натуральное число $p > 1$ называется <em>простым</em>, если оно имеет ровно два натуральных делителя: $1$ и $p$.</div>
+          <ul>
+            <li>Любое целое число $|n| > 1$ делится хотя бы на одно простое число (доказывается индукцией по $n$).</li>
+            <li>Если $p$ простое и $a$ не делится на $p$, то $\text{НОД}(a, p) = 1$.</li>
+            <li>Два различных простых числа $p_1 \neq p_2$ всегда взаимно просты.</li>
+            <li><strong>Теорема Евклида:</strong> простых чисел бесконечно много. <em>Доказательство:</em> пусть $\{p_1, \dots, p_n\}$ — все простые числа. Число $N = p_1 p_2 \cdots p_n + 1 > 1$ должно делиться на некоторое простое $p$, но при делении на любое $p_i$ даёт остаток $1$ — противоречие.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.8</span>Основная теорема арифметики</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-8"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Теорема:</strong> Любое натуральное число $n > 1$ разлагается в произведение простых множителей:
+          $$n = p_1^{\alpha_1} p_2^{\alpha_2} \cdots p_k^{\alpha_k},$$
+          и это разложение единственно с точностью до порядка следования сомножителей.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.9</span>Отношение эквивалентности</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-9"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Бинарное отношение $R \subset X \times X$ на множестве $X$ называется <em>отношением эквивалентности</em> (равенства), если для любых $x, y, z \in X$ выполнены:
+          <ol>
+            <li><strong>Рефлексивность:</strong> $x R x$;</li>
+            <li><strong>Симметричность:</strong> $x R y \Rightarrow y R x$;</li>
+            <li><strong>Транзитивность:</strong> $x R y \text{ и } y R z \Rightarrow x R z$.</li>
+          </ol></div>
+          <div class="thm"><strong>Теорема о разбиении:</strong> Отношение эквивалентности разбивает множество $X$ на непересекающиеся классы эквивалентности $\overline{x} = \{y \in X \mid y R x\}$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.10</span>Сравнения и их свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-10"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Числа $a, b \in \mathbb{Z}$ называются <em>сравнимыми по модулю $m \in \mathbb{N}$</em> ($a \equiv b \pmod m$), если $(a - b) \vdots m$ (равносильно: $a$ и $b$ дают одинаковые остатки при делении на $m$).</div>
+          <ul>
+            <li>Сравнение по модулю $m$ является отношением эквивалентности.</li>
+            <li>Сравнения по одному модулю можно почленно складывать, вычитать, перемножать и возводить в натуральную степень $k$.</li>
+            <li>Если $ac \equiv bc \pmod m$ и $c \perp m$, то можно сократить на $c$: $a \equiv b \pmod m$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.11</span>Классы вычетов</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-11"></span></summary>
+        <div class="card-body">
+          <p><strong>Классом вычетов</strong> $\overline{a}$ по модулю $m$ называется множество всех целых чисел, сравнимых с $a$ по модулю $m$:
+          $$\overline{a} = \{a + mt \mid t \in \mathbb{Z}\}.$$
+          Всего существует $m$ классов вычетов: $\mathbb{Z}_m = \{\overline{0}, \overline{1}, \dots, \overline{m-1}\}$. Операции задаются через представителей: $\overline{a} + \overline{b} = \overline{a+b}$, $\overline{a} \cdot \overline{b} = \overline{ab}$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.12</span>Функция Эйлера, теорема Эйлера и малая теорема Ферма</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-12"></span></summary>
+        <div class="card-body">
+          <div class="note">Справочная сводка к билету (в основном PDF-файле лекций этот пункт вынесен на семинары):</div>
+          <div class="def"><strong>Функция Эйлера $\varphi(m)$</strong> — количество натуральных чисел от $1$ до $m$, взаимно простых с $m$. Если $m = p_1^{\alpha_1}\cdots p_k^{\alpha_k}$, то $\varphi(m) = m\left(1 - \frac{1}{p_1}\right)\cdots\left(1 - \frac{1}{p_k}\right)$, в частности $\varphi(p) = p - 1$.</div>
+          <div class="thm"><strong>Теорема Эйлера:</strong> Если $\text{НОД}(a, m) = 1$, то $a^{\varphi(m)} \equiv 1 \pmod m$.<br>
+          <strong>Малая теорема Ферма (следствие при $m = p$):</strong> Если $p$ простое и $a$ не делится на $p$, то $a^{p-1} \equiv 1 \pmod p$ (и для любого $a$: $a^p \equiv a \pmod p$).</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">1.13</span>Группы, кольца и поля</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="1-13"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Группа $(G, *)$:</strong> множество $G$ с бинарной операцией $*$, удовлетворяющей аксиомам:
+          1) ассоциативность $(a*b)*c = a*(b*c)$;
+          2) наличие нейтрального элемента $e$: $a*e = e*a = a$;
+          3) наличие обратного элемента $a^{-1}$ для каждого $a$: $a*a^{-1} = a^{-1}*a = e$.
+          Если дополнительно $a*b = b*a$, группа называется <em>коммутативной (абелевой)</em>.</div>
+          <div class="def"><strong>Кольцо $(R, +, \cdot)$:</strong> абелева группа по сложению $+$, с ассоциативным умножением $\cdot$ и дистрибутивностью $a(b+c) = ab + ac$.</div>
+          <div class="def"><strong>Поле $(F, +, \cdot)$:</strong> коммутативное кольцо с единицей $1 \neq 0$, в котором каждый ненулевой элемент $a \neq 0$ имеет обратный $a^{-1}$ по умножению (примеры: $\mathbb{Q}, \mathbb{R}, \mathbb{C}, \mathbb{Z}_p$).</div>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== ГЛАВА 2 ==================== -->
+    <section class="chapter" id="ch2">
+      <div class="chapter-header">
+        <h2>Глава 2. Комплексные числа</h2>
+        <div class="yt-links">
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=PvJNhH3TZZk" target="_blank" rel="noopener">▶ YouTube: Формула Муавра и корни из комплексного числа</a>
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=2K4tpjFd58Q" target="_blank" rel="noopener">▶ YouTube: Действия с комплексными числами</a>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.1</span>Комплексное число как упорядоченная пара вещественных чисел. Равенство, сумма и произведение</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-1"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Множество $\mathbb{C} = \{(x, y) \mid x, y \in \mathbb{R}\}$ упорядоченных пар вещественных чисел с операциями:
+          <ul>
+            <li><strong>Равенство:</strong> $(x_1, y_1) = (x_2, y_2) \iff x_1 = x_2 \text{ и } y_1 = y_2$;</li>
+            <li><strong>Сложение:</strong> $(x_1, y_1) + (x_2, y_2) = (x_1 + x_2, \; y_1 + y_2)$;</li>
+            <li><strong>Умножение:</strong> $(x_1, y_1) \cdot (x_2, y_2) = (x_1 x_2 - y_1 y_2, \; x_1 y_2 + x_2 y_1)$.</li>
+          </ul>
+          Пары вида $(a, 0)$ отождествляются с вещественными числами $a$, а пара $i = (0, 1)$ называется <em>мнимой единицей</em> ($i^2 = (-1, 0) = -1$). Множество $\mathbb{C}$ образует поле.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.2</span>Алгебраическая форма записи комплексного числа</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-2"></span></summary>
+        <div class="card-body">
+          <p>$$z = (x, y) = x(1, 0) + y(0, 1) = x + iy, \quad x, y \in \mathbb{R}.$$
+          Здесь $x = \operatorname{Re} z$ — вещественная часть, $y = \operatorname{Im} z$ — мнимая часть.<br>
+          <strong>Сопряжённое число:</strong> $\overline{z} = x - iy$. Свойства: $z \cdot \overline{z} = x^2 + y^2 = |z|^2$, $\overline{z_1 + z_2} = \overline{z_1} + \overline{z_2}$, $\overline{z_1 z_2} = \overline{z_1}\overline{z_2}$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.3</span>Вычитание комплексных чисел</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-3"></span></summary>
+        <div class="card-body">
+          <p>Для $z_1 = x_1 + i y_1$ и $z_2 = x_2 + i y_2$ противоположным элементом является $-z_2 = -x_2 - i y_2$, поэтому:
+          $$z_1 - z_2 = z_1 + (-z_2) = (x_1 - x_2) + i(y_1 - y_2).$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.4</span>Деление комплексных чисел</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-4"></span></summary>
+        <div class="card-body">
+          <p>Обратный элемент для $z = x + iy \neq 0$:
+          $$z^{-1} = \frac{\overline{z}}{z \cdot \overline{z}} = \frac{x - iy}{x^2 + y^2}.$$
+          Деление сводится к домножению числителя и знаменателя на сопряжённое знаменателю:
+          $$\frac{z_1}{z_2} = \frac{z_1 \overline{z_2}}{|z_2|^2} = \frac{(x_1 + i y_1)(x_2 - i y_2)}{x_2^2 + y_2^2}.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.5</span>Извлечение квадратного корня из отрицательного числа. Решение квадратных уравнений с $D < 0$</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-5"></span></summary>
+        <div class="card-body">
+          <p>Для отрицательного числа $-a$ ($a > 0$) в $\mathbb{C}$ существуют два квадратных корня: $\pm i\sqrt{a}$, так как $(\pm i\sqrt{a})^2 = i^2 a = -a$.<br>
+          Для уравнения $ax^2 + bx + c = 0$ ($a, b, c \in \mathbb{R}, a \neq 0$) при $D = b^2 - 4ac < 0$ получаем два комплексно-сопряжённых корня:
+          $$x_{1,2} = \frac{-b \pm i\sqrt{|D|}}{2a}.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.6</span>Извлечение квадратного корня из мнимого числа</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-6"></span></summary>
+        <div class="card-body">
+          <p>Пусть $\sqrt{a + bi} = u + vi$ ($u, v \in \mathbb{R}$). Возводя в квадрат и приравнивая вещественные и мнимые части, получаем систему:
+          $$\begin{cases} u^2 - v^2 = a, \\ 2uv = b, \end{cases} \quad \text{причём } u^2 + v^2 = \sqrt{a^2 + b^2}.$$
+          Пример из конспекта ($z^2 = i$): $z_1 = \frac{\sqrt{2}}{2} + i\frac{\sqrt{2}}{2}$, $z_2 = -\frac{\sqrt{2}}{2} - i\frac{\sqrt{2}}{2}$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.7</span>Тригонометрическая форма записи комплексного числа</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-7"></span></summary>
+        <div class="card-body">
+          <p>Для $z = x + iy \neq 0$ в полярных координатах $x = r\cos\varphi, \; y = r\sin\varphi$:
+          $$z = r(\cos\varphi + i\sin\varphi),$$
+          где $r = |z| = \sqrt{x^2 + y^2}$ — <strong>модуль</strong>, $\varphi = \arg z$ — <strong>аргумент</strong> (главное значение $\varphi \in [0; 2\pi)$ или $(-\pi; \pi]$, общее $\operatorname{Arg} z = \varphi + 2\pi k, \; k \in \mathbb{Z}$).<br>
+          При умножении модули перемножаются, а аргументы складываются; при делении модули делятся, а аргументы вычитаются.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.8</span>Возведение комплексного числа в натуральную степень. Формула Муавра</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-8"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Формула Муавра:</strong> Для любого $z = r(\cos\varphi + i\sin\varphi)$ и $n \in \mathbb{N}$:
+          $$z^n = r^n(\cos(n\varphi) + i\sin(n\varphi)).$$</div>
+          <p>Доказывается методом математической индукции с помощью правила умножения комплексных чисел в тригонометрической форме.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.9</span>Извлечение корня $n$-й степени из комплексного числа</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-9"></span></summary>
+        <div class="card-body">
+          <p>Уравнение $w^n = z = r(\cos\varphi + i\sin\varphi)$ ($z \neq 0$) имеет ровно $n$ различных комплексных корней:
+          $$w_k = \sqrt[n]{r}\left(\cos\frac{\varphi + 2\pi k}{n} + i\sin\frac{\varphi + 2\pi k}{n}\right), \quad k = 0, 1, \dots, n-1.$$
+          Геометрически они лежат в вершинах правильного $n$-угольника, вписанного в окружность радиуса $\sqrt[n]{r}$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.10</span>Корни $n$-й степени из единицы и их свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-10"></span></summary>
+        <div class="card-body">
+          <p>При $z = 1$ ($r = 1, \varphi = 0$) корни $n$-й степени из единицы имеют вид:
+          $$\varepsilon_k = \cos\frac{2\pi k}{n} + i\sin\frac{2\pi k}{n}, \quad k = 0, 1, \dots, n-1.$$
+          <strong>Свойства:</strong>
+          <ul>
+            <li>$\varepsilon_k = \varepsilon_1^k$, где $\varepsilon_1$ — первообразный корень;</li>
+            <li>Множество корней $n$-й степени из $1$ образует циклическую группу порядка $n$ по умножению;</li>
+            <li>Сумма всех корней $n$-й степени из единицы при $n \ge 2$ равна нулю: $\sum_{k=0}^{n-1} \varepsilon_k = 0$.</li>
+          </ul></p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">2.11</span>Показательная форма записи комплексного числа</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="2-11"></span></summary>
+        <div class="card-body">
+          <p>По <strong>формуле Эйлера</strong> $e^{i\varphi} = \cos\varphi + i\sin\varphi$, любое ненулевое комплексное число записывается как:
+          $$z = r e^{i\varphi}, \quad r = |z|, \; \varphi = \arg z.$$
+          Удобна для умножения ($r_1 e^{i\varphi_1} \cdot r_2 e^{i\varphi_2} = r_1 r_2 e^{i(\varphi_1 + \varphi_2)}$), деления и возведения в степень ($z^n = r^n e^{in\varphi}$).</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== ГЛАВА 3 ==================== -->
+    <section class="chapter" id="ch3">
+      <div class="chapter-header">
+        <h2>Глава 3. Многочлены и рациональные дроби</h2>
+        <div class="yt-links">
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=6WJOkXjh2hA" target="_blank" rel="noopener">▶ YouTube: Схема Горнера и теорема Безу (деление многочленов)</a>
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=eHRPw7IjmoU" target="_blank" rel="noopener">▶ YouTube: Теорема Безу, схема Горнера и корни многочлена</a>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.1</span>Определение многочлена над полем. Теорема о кольце многочленов</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-1"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Многочленом (полиномом) степени $n$ от переменной $x$ над полем $P$ называется выражение вида:
+          $$P_n(x) = a_0 x^n + a_1 x^{n-1} + \dots + a_{n-1}x + a_n, \quad a_k \in P, \; a_0 \neq 0.$$
+          Здесь $a_0 x^n$ — старший член, $a_n$ — свободный член, $\deg P_n = n$.</div>
+          <div class="thm"><strong>Теорема:</strong> Множество всех многочленов $P[x]$ над полем $P$ относительно стандартных операций сложения и умножения образует коммутативное кольцо с единицей без делителей нуля (причём $\deg(PQ) = \deg P + \deg Q$).</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.2</span>Деление с остатком в кольце многочленов над полем</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-2"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Теорема:</strong> Для любых многочленов $P(x)$ и $Q(x) \neq 0$ существует единственная пара многочленов $S(x)$ (частное) и $R(x)$ (остаток), таких что:
+          $$P(x) = S(x) \cdot Q(x) + R(x), \quad \text{где } \deg R(x) < \deg Q(x) \text{ или } R(x) \equiv 0.$$</div>
+          <p>Если $R(x) \equiv 0$, говорят, что $P(x)$ делится на $Q(x)$ нацело ($P(x) \vdots Q(x)$).</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.3</span>Наибольший общий делитель многочленов. Алгоритм Евклида</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-3"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> $D(x) = \text{НОД}(P(x), Q(x))$ — общий делитель многочленов $P(x)$ и $Q(x)$, который делится на любой другой их общий делитель (обычно нормируется так, чтобы старший коэффициент равнялся $1$). Если $\text{НОД}(P, Q) = 1$, многочлены <em>взаимно просты</em>.</div>
+          <p><strong>Алгоритм Евклида:</strong> последовательно делим с остатком:
+          $$P(x) = Q(x)S^{(1)}(x) + R^{(1)}(x), \quad Q(x) = R^{(1)}(x)S^{(2)}(x) + R^{(2)}(x), \dots$$
+          Последний ненулевой остаток $R^{(k)}(x)$ (с точностью до числового множителя) является $\text{НОД}(P(x), Q(x))$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.4</span>Теорема о линейном представлении НОД многочленов</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-4"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Теорема:</strong> Если $D(x) = \text{НОД}(P(x), Q(x))$, то существуют многочлены $U(x)$ и $V(x)$ такие, что:
+          $$P(x)U(x) + Q(x)V(x) = D(x).$$
+          Причём если $\deg P > 0$ и $\deg Q > 0$, то можно выбрать $\deg U < \deg Q$ и $\deg V < \deg P$.</div>
+          <div class="idea"><strong>Идея доказательства (по конспекту):</strong> Обратный ход алгоритма Евклида — выражаем $D(x) = R^{(k)}(x)$ через $R^{(k-2)}$ и $R^{(k-1)}$ и последовательно поднимаемся вверх до $P(x)$ и $Q(x)$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.5</span>Схема Горнера</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-5"></span></summary>
+        <div class="card-body">
+          <p>Алгоритм быстрого деления многочлена $P_n(x) = a_0 x^n + a_1 x^{n-1} + \dots + a_n$ на двучлен $(x - \alpha)$:
+          $$P_n(x) = (x - \alpha)(b_0 x^{n-1} + b_1 x^{n-2} + \dots + b_{n-1}) + r.$$
+          Рекуррентные формулы для коэффициентов частного и остатка:
+          $$b_0 = a_0, \qquad b_k = a_k + \alpha b_{k-1} \;\; (k = 1, \dots, n-1), \qquad r = a_n + \alpha b_{n-1} = P_n(\alpha).$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.6</span>Теорема Безу</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-6"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Теорема Безу:</strong> Остаток от деления многочлена $P_n(x)$ ($\deg P_n \ge 1$) на двучлен $(x - \alpha)$ равен значению этого многочлена при $x = \alpha$, то есть $R = P_n(\alpha)$.</div>
+          <p><strong>Доказательство:</strong> В равенстве $P_n(x) = (x - \alpha)S(x) + R(x)$ степень $\deg R < 1$, значит $R = \text{const}$. Подставляя $x = \alpha$, получаем $P_n(\alpha) = 0 \cdot S(\alpha) + R = R$.<br>
+          <strong>Следствие:</strong> $P_n(x) \vdots (x - \alpha) \iff P_n(\alpha) = 0$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.7</span>Корень многочлена. Теорема о рациональных корнях многочлена с целыми коэффициентами</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-7"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Число $\alpha$ называется <em>корнем многочлена</em> $P(x)$, если $P(\alpha) = 0$.</div>
+          <div class="thm"><strong>Теорема о рациональных корнях:</strong> Если несократимая дробь $\frac{p}{q}$ ($p \in \mathbb{Z}, q \in \mathbb{N}, \text{НОД}(p, q) = 1$) является корнем многочлена $a_0 x^n + a_1 x^{n-1} + \dots + a_n$ с целыми коэффициентами ($a_0 \neq 0, a_n \neq 0$), то числитель $p$ делит свободный член $a_n$, а знаменатель $q$ делит старший коэффициент $a_0$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.8</span>Основная теорема высшей алгебры. Кратность корня. Разложение на неприводимые множители</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-8"></span></summary>
+        <div class="card-body">
+          <div class="thm"><strong>Основная теорема высшей алгебры (без док-ва):</strong> Всякий многочлен $P_n(x)$ степени $n \ge 1$ с комплексными (в частности, вещественными) коэффициентами имеет хотя бы один комплексный корень.</div>
+          <p><strong>Кратность корня:</strong> число $\alpha$ называется корнем кратности $k$, если $P(x) \vdots (x - \alpha)^k$, но не делится на $(x - \alpha)^{k+1}$.<br>
+          <strong>Разложение над $\mathbb{C}$:</strong> $P_n(x) = a_0 (x - \alpha_1)^{k_1}\cdots(x - \alpha_m)^{k_m}$, $\sum k_i = n$.<br>
+          <strong>Лемма о сопряжённом корне:</strong> если у многочлена с <em>вещественными</em> коэффициентами есть комплексный корень $z_0 = u + vi$, то $\overline{z_0} = u - vi$ также корень той же кратности, а $(x - z_0)(x - \overline{z_0}) = x^2 + px + q$ с $D = p^2 - 4q < 0$.<br>
+          <strong>Разложение над $\mathbb{R}$:</strong>
+          $$P_n(x) = a_0 (x - \alpha_1)^{\beta_1}\cdots(x - \alpha_w)^{\beta_w}(x^2 + p_1 x + q_1)^{\lambda_1}\cdots(x^2 + p_l x + q_l)^{\lambda_l}, \quad p_j^2 - 4q_j < 0.$$
+          </p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.9</span>Дробно-рациональная функция; несократимая рациональная дробь</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-9"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> <em>Рациональной дробью</em> называется отношение двух многочленов $\frac{P(x)}{Q(x)}$, где $Q(x) \not\equiv 0$. Она называется <em>несократимой</em>, если $\text{НОД}(P(x), Q(x)) = 1$.</div>
+          <p><strong>Теорема:</strong> Любая рациональная дробь равна несократимой дроби (получается делением числителя и знаменателя на $\text{НОД}(P, Q)$), и эта несократимая запись единственна с точностью до постоянного множителя.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.10</span>Правильная рациональная дробь; выделение целой части</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-10"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Рациональная дробь $\frac{P(x)}{Q(x)}$ называется <em>правильной</em>, если $\deg P(x) < \deg Q(x)$.</div>
+          <div class="thm"><strong>Теорема:</strong> Любая рациональная дробь единственным образом представима в виде суммы многочлена $S(x)$ и правильной рациональной дроби $\frac{R(x)}{Q(x)}$:
+          $$\frac{P(x)}{Q(x)} = S(x) + \frac{R(x)}{Q(x)}, \quad \deg R < \deg Q.$$</div>
+          <div class="idea"><strong>Идея доказательства:</strong> Существование следует из деления $P(x)$ на $Q(x)$ с остатком. Единственность: разность двух многочленов $S - \hat{S}$ не может равняться ненулевой правильной дроби $\frac{\hat{R}}{\hat{Q}} - \frac{R}{Q}$, значит обе разности тождественно равны нулю.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.11</span>Простейшие рациональные дроби. Теорема о существовании разложения</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-11"></span></summary>
+        <div class="card-body">
+          <p><strong>Простейшие дроби над $\mathbb{R}$:</strong>
+          $$\frac{A}{x - \alpha}, \qquad \frac{A}{(x - \alpha)^k}, \qquad \frac{Ax + B}{x^2 + px + q}, \qquad \frac{Ax + B}{(x^2 + px + q)^k} \quad (k \ge 2, \; p^2 - 4q < 0).$$</p>
+          <div class="thm"><strong>Теорема:</strong> Всякая правильная рациональная дробь $\frac{P(x)}{Q(x)}$ разлагается в сумму простейших дробей.</div>
+          <div class="idea"><strong>Идея доказательства (2 шага):</strong><br>
+          1. Если $Q(x) = G(x)H(x)$ и $\text{НОД}(G, H) = 1$, то по тождеству Безу $G\overline{U} + H\overline{V} = 1$ дробь распадается в сумму двух правильных дробей со знаменателями $H(x)$ и $G(x)$. Применяем ко всем степеням неприводимых множителей.<br>
+          2. Дробь вида $\frac{U(x)}{Q_i^k(x)}$ последовательным делением числителя на $Q_i(x)$ с остатком раскладывается в сумму $\frac{R^{(1)}}{Q_i^k} + \frac{R^{(2)}}{Q_i^{k-1}} + \dots + \frac{R^{(k)}}{Q_i}$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.12</span>Теорема о единственности разложения правильной дроби в сумму простейших</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-12"></span></summary>
+        <div class="card-body">
+          <div class="idea"><strong>Идея доказательства (по конспекту):</strong> Предположим два различных разложения. Вычтем одно из другого — получим сумму простейших дробей, тождественно равную нулю. Выберем неприводимый множитель $Q_1(x)$ и его наивысшую степень $k_1$ среди оставшихся знаменателей. Умножим равенство на $Q_1^{k_1-1}(x) Q_2^{k_2}(x)\cdots Q_t^{k_t}(x)$: все слагаемые, кроме $\frac{U_1(x)}{Q_1(x)}$, превратятся в многочлены. Но дробь $\frac{U_1(x)}{Q_1(x)}$ несократима и правильна, поэтому сумма многочлена и ненулевой правильной дроби не может быть нулём — противоречие.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.13</span>Решение уравнений третьей степени (формула Кардано)</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-13"></span></summary>
+        <div class="card-body">
+          <div class="note">Справочная сводка к билету (в основном PDF-файле лекций не расписана):</div>
+          <p>Уравнение $ax^3 + bx^2 + cx + d = 0$ заменой $x = y - \frac{b}{3a}$ приводится к неполному виду $y^3 + py + q = 0$. Полагая $y = u + v$ при условии $3uv = -p$, получаем систему $u^3 + v^3 = -q, \; u^3 v^3 = -\frac{p^3}{27}$, откуда по теореме Виета $u^3, v^3$ — корни квадратного уравнения $t^2 + qt - \frac{p^3}{27} = 0$:
+          $$y = \sqrt[3]{-\frac{q}{2} + \sqrt{\left(\frac{q}{2}\right)^2 + \left(\frac{p}{3}\right)^3}} + \sqrt[3]{-\frac{q}{2} - \sqrt{\left(\frac{q}{2}\right)^2 + \left(\frac{p}{3}\right)^3}}.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">3.14</span>Исследование корней кубического уравнения с вещественными коэффициентами</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="3-14"></span></summary>
+        <div class="card-body">
+          <div class="note">Справочная сводка к билету:</div>
+          <p>Для приведённого кубического уравнения $y^3 + py + q = 0$ ($p, q \in \mathbb{R}$) обозначим $\Delta = \left(\frac{q}{2}\right)^2 + \left(\frac{p}{3}\right)^3$:
+          <ul>
+            <li><strong>$\Delta > 0$:</strong> один вещественный корень и два комплексно-сопряжённых;</li>
+            <li><strong>$\Delta = 0$:</strong> все корни вещественные, причём как минимум два из них совпадают (при $p = q = 0$ — трёхкратный корень $y = 0$);</li>
+            <li><strong>$\Delta < 0$ (неприводимый случай):</strong> три различных вещественных корня (находятся через тригонометрическую форму комплексных чисел).</li>
+          </ul></p>
+        </div>
+      </details>
+    </section>
+
+    <!-- ==================== ГЛАВА 4 ==================== -->
+    <section class="chapter" id="ch4">
+      <div class="chapter-header">
+        <h2>Глава 4. Векторы как направленные отрезки. Прямая и плоскость</h2>
+        <div class="yt-links">
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=a3QTGNOYjdk" target="_blank" rel="noopener">▶ YouTube: Векторы, векторное и смешанное произведения, прямая и плоскость</a>
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=8lnyVB-O9WQ" target="_blank" rel="noopener">▶ YouTube: Пенской А. В. — Аналитическая геометрия (семинары)</a>
+          <a class="yt-badge" href="https://www.youtube.com/watch?v=TfXQLHTaTww" target="_blank" rel="noopener">▶ YouTube: Смешанное произведение векторов</a>
+        </div>
+      </div>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.1</span>Определитель квадратной матрицы 2 и 3 порядка</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-1"></span></summary>
+        <div class="card-body">
+          <p><strong>2-й порядок:</strong> $\begin{vmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{vmatrix} = a_{11}a_{22} - a_{12}a_{21}$.<br>
+          <strong>3-й порядок (правило треугольников / Саррюса):</strong>
+          $$\begin{vmatrix} a_{11} & a_{12} & a_{13} \\ a_{21} & a_{22} & a_{23} \\ a_{31} & a_{32} & a_{33} \end{vmatrix} = a_{11}a_{22}a_{33} + a_{12}a_{23}a_{31} + a_{21}a_{32}a_{13} - a_{13}a_{22}a_{31} - a_{12}a_{21}a_{33} - a_{23}a_{32}a_{11}.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.2</span>Определение определителя $n$-го порядка</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-2"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Определителем квадратной матрицы $A = (a_{ij})_{n \times n}$ называется алгебраическая сумма $n!$ произведений элементов матрицы, взятых по одному из каждой строки и каждого столбца:
+          $$\det A = \sum_{\pi \in S_n} (-1)^{s(\pi)} a_{1,\pi(1)} a_{2,\pi(2)} \cdots a_{n,\pi(n)},$$
+          где $s(\pi)$ — число инверсий в перестановке $(\pi(1), \dots, \pi(n))$.</div>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.3</span>Свойства определителей (без доказательства)</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-3"></span></summary>
+        <div class="card-body">
+          <ol>
+            <li>$\det(A^T) = \det A$ (равноправность строк и столбцов).</li>
+            <li>При перестановке двух строк (столбцов) знак определителя меняется на противоположный.</li>
+            <li>Определитель с нулевой строкой или двумя одинаковыми/пропорциональными строками равен $0$.</li>
+            <li>Общий множитель строки можно выносить за знак определителя ($\det(\lambda A) = \lambda^n \det A$).</li>
+            <li>Если к одной строке прибавить другую, умноженную на число, определитель не изменится.</li>
+            <li>Разложение по строке: $\det A = \sum_{j=1}^n a_{ij} A_{ij}$, где $A_{ij} = (-1)^{i+j} M_{ij}$ — алгебраическое дополнение.</li>
+          </ol>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.4</span>Геометрические векторы: определение, виды, равенство, линейные операции</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-4"></span></summary>
+        <div class="card-body">
+          <p><strong>Геометрический вектор</strong> — направленный отрезок $\overrightarrow{AB}$ (или совокупность равных направленных отрезков).<br>
+          <strong>Виды:</strong> нулевой $\vec{0}$ (длина $0$), единичный (орт, $|\vec{e}| = 1$), коллинеарные ($\vec{a} \parallel \vec{b}$ — лежат на одной или параллельных прямых; сонаправленные $\uparrow\uparrow$ и противоположно направленные $\uparrow\downarrow$), компланарные (параллельны одной плоскости).<br>
+          <strong>Равенство векторов:</strong> $\vec{a} = \vec{b} \iff |\vec{a}| = |\vec{b}|$ и $\vec{a} \uparrow\uparrow \vec{b}$.<br>
+          <strong>Операции:</strong> сложение по правилу треугольника или параллелограмма; умножение $\lambda \vec{a}$ изменяет длину в $|\lambda|$ раз и сохраняет/меняет направление в зависимости от знака $\lambda$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.5</span>Проекция вектора на ось и на вектор; свойства проекции</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-5"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Ортогональной проекцией $\operatorname{Пр}_l \vec{a}$ вектора $\vec{a} = \overrightarrow{AB}$ на ось $l$ (с ортом $\vec{e}$) называется число $\pm |\overrightarrow{A'B'}|$, где $A', B'$ — проекции точек $A, B$ на $l$ (знак «$+$» при $\overrightarrow{A'B'} \uparrow\uparrow \vec{e}$, «$-$» при $\overrightarrow{A'B'} \uparrow\downarrow \vec{e}$).</div>
+          <ul>
+            <li>$\operatorname{Пр}_l \vec{a} = |\vec{a}|\cos(\widehat{\vec{a}, l})$, а векторная проекция равна $(\operatorname{Пр}_l \vec{a})\vec{e}$;</li>
+            <li>$\operatorname{Пр}_l(\vec{a} + \vec{b}) = \operatorname{Пр}_l \vec{a} + \operatorname{Пр}_l \vec{b}$;</li>
+            <li>$\operatorname{Пр}_l(\lambda \vec{a}) = \lambda \operatorname{Пр}_l \vec{a}$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.6</span>Линейная зависимость и независимость векторов. Базис. Разложение по базису</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-6"></span></summary>
+        <div class="card-body">
+          <p>Векторы $\vec{a}_1, \dots, \vec{a}_k$ <strong>линейно независимы</strong>, если $\lambda_1 \vec{a}_1 + \dots + \lambda_k \vec{a}_k = \vec{0} \iff \lambda_1 = \dots = \lambda_k = 0$.<br>
+          <strong>Геометрический смысл:</strong>
+          <ul>
+            <li>2 вектора линейно зависимы $\iff$ они коллинеарны;</li>
+            <li>3 вектора линейно зависимы $\iff$ они компланарны;</li>
+            <li>4 и более геометрических векторов всегда линейно зависимы.</li>
+          </ul>
+          <strong>Базис:</strong> на прямой — любой ненулевой вектор; на плоскости — любые 2 неколлинеарных вектора; в пространстве — любые 3 некомпланарных вектора. Любой вектор пространства единственным образом раскладывается по базису: $\vec{x} = x_1\vec{e}_1 + x_2\vec{e}_2 + x_3\vec{e}_3$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.7</span>Декартова прямоугольная система координат. Радиус-вектор. Направляющие косинусы</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-7"></span></summary>
+        <div class="card-body">
+          <p>Ортонормированный базис $(\vec{i}, \vec{j}, \vec{k})$ (правая тройка единичных попарно перпендикулярных векторов) и начало $O(0,0,0)$.<br>
+          Радиус-вектор точки $M(x, y, z)$: $\overrightarrow{OM} = x\vec{i} + y\vec{j} + z\vec{k}$, длина $|\overrightarrow{OM}| = \sqrt{x^2 + y^2 + z^2}$.<br>
+          <strong>Направляющие косинусы</strong> (углы $\alpha, \beta, \gamma$ с осями $Ox, Oy, Oz$):
+          $$\cos\alpha = \frac{x}{|\vec{a}|}, \quad \cos\beta = \frac{y}{|\vec{a}|}, \quad \cos\gamma = \frac{z}{|\vec{a}|}, \qquad \cos^2\alpha + \cos^2\beta + \cos^2\gamma = 1.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.8</span>Скалярное произведение геометрических векторов и его свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-8"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> $(\vec{a}, \vec{b}) = \vec{a}\cdot\vec{b} = |\vec{a}|\cdot|\vec{b}|\cos\varphi$, где $\varphi = (\widehat{\vec{a}, \vec{b}}) \in [0, \pi]$.<br>
+          В координатах: $(\vec{a}, \vec{b}) = x_1 x_2 + y_1 y_2 + z_1 z_2$.</div>
+          <ul>
+            <li>Коммутативность: $(\vec{a}, \vec{b}) = (\vec{b}, \vec{a})$;</li>
+            <li>Линейность: $(\vec{a} + \vec{b}, \vec{c}) = (\vec{a}, \vec{c}) + (\vec{b}, \vec{c})$, $(\lambda\vec{a}, \vec{b}) = \lambda(\vec{a}, \vec{b})$;</li>
+            <li>Скалярный квадрат: $(\vec{a}, \vec{a}) = |\vec{a}|^2 \ge 0$;</li>
+            <li>Критерий ортогональности ненулевых векторов: $\vec{a} \perp \vec{b} \iff (\vec{a}, \vec{b}) = 0$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.9</span>Векторное произведение геометрических векторов и его свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-9"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> $[\vec{a}, \vec{b}] = \vec{a} \times \vec{b}$ — вектор $\vec{c}$, такой что:
+          1) $|\vec{c}| = |\vec{a}||\vec{b}|\sin\varphi$;
+          2) $\vec{c} \perp \vec{a}$ и $\vec{c} \perp \vec{b}$;
+          3) $(\vec{a}, \vec{b}, \vec{c})$ — правая тройка векторов.<br>
+          В координатах: $[\vec{a}, \vec{b}] = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ x_1 & y_1 & z_1 \\ x_2 & y_2 & z_2 \end{vmatrix}$.</div>
+          <ul>
+            <li>Антикоммутативность: $[\vec{a}, \vec{b}] = -[\vec{b}, \vec{a}]$;</li>
+            <li>Линейность по каждому аргументу;</li>
+            <li>Критерий коллинеарности: $\vec{a} \parallel \vec{b} \iff [\vec{a}, \vec{b}] = \vec{0}$;</li>
+            <li><strong>Геометрический смысл:</strong> $|[\vec{a}, \vec{b}]| = S_{\text{параллелограмма}}$, построенного на $\vec{a}$ и $\vec{b}$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.10</span>Смешанное произведение геометрических векторов и его свойства</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-10"></span></summary>
+        <div class="card-body">
+          <div class="def"><strong>Определение:</strong> Смешанным произведением тройки векторов называется число $\vec{a}\vec{b}\vec{c} = (\vec{a}, [\vec{b}, \vec{c}]) = \begin{vmatrix} x_1 & y_1 & z_1 \\ x_2 & y_2 & z_2 \\ x_3 & y_3 & z_3 \end{vmatrix}$.</div>
+          <ul>
+            <li><strong>Геометрический смысл:</strong> $|\vec{a}\vec{b}\vec{c}| = V_{\text{параллелепипеда}}$; при этом $\vec{a}\vec{b}\vec{c} > 0$ для правой тройки и $< 0$ для левой.</li>
+            <li>Циклическая перестановка не меняет знак ($\vec{a}\vec{b}\vec{c} = \vec{b}\vec{c}\vec{a} = \vec{c}\vec{a}\vec{b}$), перестановка двух соседей меняет знак.</li>
+            <li>Критерий компланарности: $\vec{a}, \vec{b}, \vec{c}$ компланарны $\iff \vec{a}\vec{b}\vec{c} = 0$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.11</span>Полярные координаты</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-11"></span></summary>
+        <div class="card-body">
+          <p>Задаются полюсом $O$ и полярной осью $Ox$. Координаты точки $M(\rho, \varphi)$: $\rho = |\overrightarrow{OM}| \ge 0$ (полярный радиус) и $\varphi = (\widehat{Ox, \overrightarrow{OM}}) \in [0; 2\pi)$ или $(-\pi; \pi]$ (полярный угол).<br>
+          <strong>Связь с декартовыми:</strong>
+          $$\begin{cases} x = \rho\cos\varphi, \\ y = \rho\sin\varphi, \end{cases} \qquad \rho = \sqrt{x^2 + y^2}, \quad \operatorname{tg}\varphi = \frac{y}{x} \text{ (с учётом четверти)}.$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.12</span>Преобразования декартовой прямоугольной системы координат на плоскости</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-12"></span></summary>
+        <div class="card-body">
+          <p><strong>1. Параллельный перенос</strong> начала координат в точку $O'(a, b)$:
+          $$\begin{cases} x = x' + a, \\ y = y' + b \end{cases} \iff \begin{cases} x' = x - a, \\ y' = y - b. \end{cases}$$
+          <strong>2. Поворот осей</strong> против часовой стрелки на угол $\alpha$:
+          $$\begin{cases} x = x'\cos\alpha - y'\sin\alpha, \\ y = x'\sin\alpha + y'\cos\alpha \end{cases} \iff \begin{cases} x' = x\cos\alpha + y\sin\alpha, \\ y' = -x\sin\alpha + y\cos\alpha. \end{cases}$$</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.13</span>Прямая на плоскости: общее уравнение, уравнение с угловым коэффициентом</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-13"></span></summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>Общее уравнение:</strong> $Ax + By + C = 0$ ($A^2 + B^2 > 0$), где $\vec{N} = \{A, B\}$ — нормальный вектор прямой ($\vec{N} \perp l$). Через точку $M_0(x_0, y_0)$: $A(x - x_0) + B(y - y_0) = 0$.</li>
+            <li><strong>С угловым коэффициентом</strong> (при $B \neq 0$): $y = kx + b$, где $k = -\frac{A}{B} = \operatorname{tg}\varphi$ ($\varphi$ — угол наклона к $Ox$), $b = -\frac{C}{B}$ — ордината пересечения с $Oy$. Пучок прямых через $M_0$: $y - y_0 = k(x - x_0)$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.14</span>Прямая на плоскости: уравнение в отрезках, уравнение через две точки</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-14"></span></summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>В отрезках</strong> (при $A, B, C \neq 0$): $\frac{x}{a} + \frac{y}{b} = 1$, где $a = -\frac{C}{A}$ и $b = -\frac{C}{B}$ — величины отрезков, отсекаемых на осях $Ox$ и $Oy$.</li>
+            <li><strong>Через две различные точки</strong> $M_1(x_1, y_1)$ и $M_2(x_2, y_2)$:
+            $$\frac{x - x_1}{x_2 - x_1} = \frac{y - y_1}{y_2 - y_1} \quad (\text{при } x_1 = x_2 \Rightarrow x = x_1; \;\; \text{при } y_1 = y_2 \Rightarrow y = y_1).$$</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.15</span>Прямая на плоскости: векторное, каноническое и параметрические уравнения</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-15"></span></summary>
+        <div class="card-body">
+          <p>Пусть $M_0(x_0, y_0) \in l$, а $\vec{s} = \{m, n\} \neq \vec{0}$ — направляющий вектор прямой ($\vec{s} \parallel l$):
+          <ul>
+            <li><strong>Векторное:</strong> $\vec{r} = \vec{r}_0 + t\vec{s}, \; t \in \mathbb{R}$;</li>
+            <li><strong>Параметрические:</strong> $\begin{cases} x = x_0 + mt, \\ y = y_0 + nt, \end{cases} \; t \in \mathbb{R}$;</li>
+            <li><strong>Каноническое:</strong> $\frac{x - x_0}{m} = \frac{y - y_0}{n}$.</li>
+          </ul></p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.16</span>Нормальное уравнение прямой на плоскости</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-16"></span></summary>
+        <div class="card-body">
+          <p>$$x\cos\alpha + y\sin\alpha - p = 0 \quad (\text{или } \vec{r}\cdot\vec{n} = p),$$
+          где $\vec{n} = \{\cos\alpha, \sin\alpha\}$ — единичный вектор нормали, направленный от начала координат $O$ к прямой, $p \ge 0$ — расстояние от $O$ до прямой. Получается из общего уравнения умножением на нормирующий множитель $\mu = \frac{\pm 1}{\sqrt{A^2 + B^2}}$ (знак противоположен знаку $C$).</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.17</span>Прямая на плоскости: угол между двумя прямыми, расстояние от точки до прямой</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-17"></span></summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>Угол $\varphi \in [0; \frac{\pi}{2}]$ между прямыми $l_1, l_2$:</strong>
+            $$\cos\varphi = \frac{|\vec{N}_1 \cdot \vec{N}_2|}{|\vec{N}_1|\cdot|\vec{N}_2|} = \frac{|A_1 A_2 + B_1 B_2|}{\sqrt{A_1^2 + B_1^2}\sqrt{A_2^2 + B_2^2}} = \frac{|\vec{s}_1 \cdot \vec{s}_2|}{|\vec{s}_1|\cdot|\vec{s}_2|}.$$
+            (Для прямых с угловыми коэффициентами $\operatorname{tg}\varphi = \left|\frac{k_2 - k_1}{1 + k_1 k_2}\right|$.)</li>
+            <li><strong>Расстояние от точки $M_0(x_0, y_0)$ до прямой $Ax + By + C = 0$:</strong>
+            $$d(M_0, l) = \frac{|A x_0 + B y_0 + C|}{\sqrt{A^2 + B^2}}.$$</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.18</span>Общее уравнение плоскости в пространстве</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-18"></span></summary>
+        <div class="card-body">
+          <div class="note">Справочная сводка к билету (пространственная геометрия в $\mathbb{R}^3$ идёт в продолжении конспекта):</div>
+          <p>$$Ax + By + Cz + D = 0 \quad (A^2 + B^2 + C^2 > 0),$$
+          где $\vec{N} = \{A, B, C\}$ — нормальный вектор плоскости. Уравнение плоскости через точку $M_0(x_0, y_0, z_0)$ перпендикулярно $\vec{N}$: $A(x - x_0) + B(y - y_0) + C(z - z_0) = 0$.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.19</span>Уравнение плоскости через три точки; уравнение плоскости в отрезках</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-19"></span></summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>Через 3 точки $M_1, M_2, M_3$, не лежащие на одной прямой</strong> (условие компланарности $\overrightarrow{M_1 M}, \overrightarrow{M_1 M_2}, \overrightarrow{M_1 M_3}$):
+            $$\begin{vmatrix} x - x_1 & y - y_1 & z - z_1 \\ x_2 - x_1 & y_2 - y_1 & z_2 - z_1 \\ x_3 - x_1 & y_3 - y_1 & z_3 - z_1 \end{vmatrix} = 0.$$</li>
+            <li><strong>В отрезках:</strong> $\frac{x}{a} + \frac{y}{b} + \frac{z}{c} = 1$, где $a = -\frac{D}{A}, \; b = -\frac{D}{B}, \; c = -\frac{D}{C}$.</li>
+          </ul>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.20</span>Нормальное уравнение плоскости</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-20"></span></summary>
+        <div class="card-body">
+          <p>$$x\cos\alpha + y\cos\beta + z\cos\gamma - p = 0 \quad (\text{или } \vec{r}\cdot\vec{n} = p),$$
+          где $\vec{n} = \{\cos\alpha, \cos\beta, \cos\gamma\}$ — единичная нормаль ($|\vec{n}| = 1$), $p \ge 0$ — расстояние от $O(0,0,0)$ до плоскости.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.21</span>Векторное, параметрические и канонические уравнения прямой в пространстве; прямая через две точки</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-21"></span></summary>
+        <div class="card-body">
+          <p>Для точки $M_0(x_0, y_0, z_0)$ и направляющего вектора $\vec{s} = \{m, n, p\} \neq \vec{0}$:
+          <ul>
+            <li><strong>Векторное:</strong> $\vec{r} = \vec{r}_0 + t\vec{s}$;</li>
+            <li><strong>Параметрические:</strong> $\begin{cases} x = x_0 + mt, \\ y = y_0 + nt, \\ z = z_0 + pt; \end{cases}$</li>
+            <li><strong>Канонические:</strong> $\frac{x - x_0}{m} = \frac{y - y_0}{n} = \frac{z - z_0}{p}$;</li>
+            <li><strong>Через две точки $M_1, M_2$:</strong> $\frac{x - x_1}{x_2 - x_1} = \frac{y - y_1}{y_2 - y_1} = \frac{z - z_1}{z_2 - z_1}$.</li>
+          </ul></p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.22</span>Прямая как пересечение двух плоскостей и переход к каноническим уравнениям</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-22"></span></summary>
+        <div class="card-body">
+          <p><strong>Общие уравнения прямой в пространстве</strong> (непараллельные плоскости):
+          $$\begin{cases} A_1 x + B_1 y + C_1 z + D_1 = 0, \\ A_2 x + B_2 y + C_2 z + D_2 = 0. \end{cases}$$
+          <strong>Переход к каноническому виду:</strong>
+          1) Направляющий вектор находим как векторное произведение нормалей: $\vec{s} = [\vec{N}_1, \vec{N}_2] = \begin{vmatrix} \vec{i} & \vec{j} & \vec{k} \\ A_1 & B_1 & C_1 \\ A_2 & B_2 & C_2 \end{vmatrix}$.<br>
+          2) Частную точку $M_0(x_0, y_0, z_0)$ находим, положив одну из координат (например, $z_0 = 0$) и решив систему из двух уравнений.</p>
+        </div>
+      </details>
+
+      <details class="card">
+        <summary><span class="q-title"><span class="q-num">4.23</span>Угол между плоскостями; угол между прямой и плоскостью; расстояние от точки до плоскости</span><span class="q-actions"><input type="checkbox" class="q-check" data-id="4-23"></span></summary>
+        <div class="card-body">
+          <ul>
+            <li><strong>Угол $\varphi \in [0; \frac{\pi}{2}]$ между плоскостями $\pi_1, \pi_2$:</strong> $\cos\varphi = \frac{|\vec{N}_1 \cdot \vec{N}_2|}{|\vec{N}_1|\cdot|\vec{N}_2|}$.</li>
+            <li><strong>Угол $\psi \in [0; \frac{\pi}{2}]$ между прямой ($\vec{s}$) и плоскостью ($\vec{N}$):</strong> $\sin\psi = \frac{|\vec{s} \cdot \vec{N}|}{|\vec{s}|\cdot|\vec{N}|}$.</li>
+            <li><strong>Расстояние от точки $M_0(x_0, y_0, z_0)$ до плоскости $Ax + By + Cz + D = 0$:</strong>
+            $$d(M_0, \pi) = \frac{|A x_0 + B y_0 + C z_0 + D|}{\sqrt{A^2 + B^2 + C^2}}.$$</li>
+          </ul>
+        </div>
+      </details>
+    </section>
+
+  </main>
+</div>
+
+<script>
+  // Тема (светлая / тёмная)
+  const themeBtn = document.getElementById('themeBtn');
+  if (localStorage.getItem('math_theme') === 'dark') {
+    document.body.classList.add('dark');
+  }
+  themeBtn.addEventListener('click', () => {
+    document.body.classList.toggle('dark');
+    localStorage.setItem('math_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+  });
+
+  // Развернуть / свернуть все карточки
+  const toggleAllBtn = document.getElementById('toggleAllBtn');
+  let allExpanded = false;
+  toggleAllBtn.addEventListener('click', () => {
+    allExpanded = !allExpanded;
+    document.querySelectorAll('details.card').forEach(d => d.open = allExpanded);
+    toggleAllBtn.textContent = allExpanded ? 'Свернуть все' : 'Развернуть все';
+  });
+
+  // Прогресс изучения (localStorage)
+  const checks = document.querySelectorAll('.q-check');
+  const progressText = document.getElementById('progressText');
+  const progressFill = document.getElementById('progressFill');
+
+  function updateProgress() {
+    const total = checks.length;
+    let done = 0;
+    checks.forEach(ch => {
+      if (ch.checked) done++;
+    });
+    progressText.textContent = `${done} / ${total}`;
+    progressFill.style.width = `${Math.round((done / total) * 100)}%`;
+  }
+
+  checks.forEach(ch => {
+    const key = 'ag_q_' + ch.dataset.id;
+    ch.checked = localStorage.getItem(key) === '1';
+    ch.addEventListener('change', (e) => {
+      e.stopPropagation();
+      localStorage.setItem(key, ch.checked ? '1' : '0');
+      updateProgress();
+    });
+    ch.addEventListener('click', e => e.stopPropagation());
+  });
+  updateProgress();
+
+  // Поиск по вопросам и тексту ответов
+  const searchInput = document.getElementById('searchInput');
+  searchInput.addEventListener('input', () => {
+    const q = searchInput.value.trim().toLowerCase();
+    document.querySelectorAll('details.card').forEach(card => {
+      const match = card.textContent.toLowerCase().includes(q);
+      card.style.display = match ? '' : 'none';
+      if (q.length > 2 && match) card.open = true;
+    });
+  });
+</script>
+</body>
+</html>
